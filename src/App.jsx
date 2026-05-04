@@ -6,7 +6,18 @@ const BusinessRow = ({ business, isDone, onToggleDone }) => {
   const { title, totalScore, street, phone, categoryName, url } = business;
 
   const cleanPhone = phone ? phone.replace(/[^\d]/g, '') : null;
-  const message = `Hello, I am interested in ${title} located at ${street}.`;
+  
+  // Custom Sales Pitch Message
+  const message = `Hi Sir/Madam, I noticed that your business, *${title}*, located at *${street}*, doesn't seem to have a website yet.
+
+I specialize in building premium, high-performance websites that help businesses grow. I'd love to help you establish a strong online presence.
+
+You can check out my portfolio here:
+🌐 https://aadithyan.in
+🚀 https://visual.ai.aadithyan.in/
+
+Let me know if you're interested in a quick chat!`;
+
   const encodedMessage = encodeURIComponent(message);
   const whatsappUrl = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodedMessage}` : null;
 
